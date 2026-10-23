@@ -67,11 +67,15 @@ MIDDLEWARE = [
     "django.middleware.clickjacking.XFrameOptionsMiddleware",
 ]
 
+FRONTEND_URL = os.getenv("FRONTEND_URL", "").rstrip("/")
+
 CORS_ALLOWED_ORIGINS = [
     "http://localhost:5173",
-    "http://localhost:4173",  # Vite preview
+    "http://localhost:4173",
 ]
 
+if FRONTEND_URL:
+    CORS_ALLOWED_ORIGINS.append(FRONTEND_URL)
 ROOT_URLCONF = 'config.urls'
 
 TEMPLATES = [
